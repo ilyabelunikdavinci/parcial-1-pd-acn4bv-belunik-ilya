@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tareas del día</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Tareas del día</h1>
+      <div class="stats" id="stats">Total: 0 • Activo: 0 • Terminado: 0</div>
+    </header>
+
+    <section class="controls">
+      <form id="add-form" autocomplete="off">
+        <input id="title" name="title" placeholder="¿Qué hay que hacer??" required />
+        <select id="priority" name="priority" required>
+          <option value="low">Baja prioridad</option>
+          <option value="medium" selected>Prioridad media</option>
+          <option value="high">Alta prioridad</option>
+        </select>
+        <input id="due" name="due" type="date" />
+        <button type="submit">Agregar</button>
+      </form>
+
+      <div class="toolbar">
+        <input id="search" placeholder="Buscar..." />
+        <div class="filters">
+          <button data-filter="all" class="filter active">Todo</button>
+          <button data-filter="active" class="filter">Activo</button>
+          <button data-filter="done" class="filter">Terminado</button>
+        </div>
+        <div class="sorts">
+          <label>Ordenar:
+            <select id="sort">
+              <option value="created">por creación</option>
+              <option value="priority">por prioridad</option>
+              <option value="due">por fecha</option>
+              <option value="title">por nombre</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <ul id="list" class="list"></ul>
+    </main>
+
+    <footer>
+      <button id="clear-done" class="danger">Eliminación completada</button>
+      <button id="seed-demo" class="ghost">Descargar demo</button>
+      <button id="export-json" class="ghost">Exportar JSON</button>
+      <input id="import-file" type="file" accept="application/json" hidden />
+      <button id="import-json" class="ghost">Importar JSON</button>
+    </footer>
+  </div>
+
+  <template id="item-tpl">
+    <li class="item">
+      <label class="checkbox">
+        <input type="checkbox" class="toggle" />
+        <span class="checkmark"></span>
+      </label>
+      <div class="content">
+        <div class="row">
+          <span class="title"></span>
+          <span class="badges"></span>
+        </div>
+        <div class="meta"></div>
+      </div>
+      <div class="actions">
+        <button class="rename">✎</button>
+        <button class="remove">🗑</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

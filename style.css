@@ -1,0 +1,37 @@
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,Arial;color:#111;background:#f6f7fb}
+.container{max-width:900px;margin:0 auto;padding:24px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:10px}
+h1{margin:0;font-size:28px}
+.stats{color:#666;font-size:14px}
+.controls{background:#fff;border:1px solid #e6e6ef;border-radius:16px;padding:16px;margin:16px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+#add-form{display:grid;grid-template-columns:1fr 180px 160px 140px;gap:8px}
+#add-form input,#add-form select,#add-form button{padding:10px;border:1px solid #dcdce7;border-radius:10px;background:#fff}
+#add-form button{background:#111;color:#fff;border-color:#111;cursor:pointer}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.toolbar input{padding:10px;border:1px solid #dcdce7;border-radius:10px;min-width:220px}
+.filters{display:flex;gap:6px}
+.filters .filter{padding:8px 10px;border:1px solid #dcdce7;border-radius:10px;background:#fff;cursor:pointer}
+.filters .filter.active{background:#111;color:#fff;border-color:#111}
+.sorts select{padding:8px 10px;border:1px solid #dcdce7;border-radius:10px;background:#fff}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.item{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid #e6e6ef;border-radius:14px;padding:10px 12px}
+.checkbox{display:inline-flex;align-items:center;gap:8px}
+.checkbox input{display:none}
+.checkmark{width:20px;height:20px;border:2px solid #999;border-radius:6px;display:inline-block;position:relative}
+.checkbox input:checked + .checkmark{background:#18a957;border-color:#18a957}
+.checkbox input:checked + .checkmark:after{content:'✓';position:absolute;left:3px;top:-2px;font-weight:700;color:#fff}
+.item.done .title{text-decoration:line-through;color:#888}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;border:1px solid #dcdce7;margin-left:6px}
+.badge.high{border-color:#d62b2b;color:#d62b2b}
+.badge.medium{border-color:#e2a100;color:#a67400}
+.badge.low{border-color:#6b8e23;color:#4a6b14}
+.meta{font-size:12px;color:#666;margin-top:2px}
+.actions button{border:none;background:transparent;cursor:pointer;font-size:16px;padding:6px;border-radius:8px}
+.actions button:hover{background:#f0f1f6}
+footer{margin-top:16px;display:flex;gap:8px}
+footer .danger{background:#d62b2b;color:#fff;border:none;padding:10px 12px;border-radius:10px;cursor:pointer}
+footer .ghost{background:#fff;color:#111;border:1px solid #dcdce7;padding:10px 12px;border-radius:10px;cursor:pointer}
+@media (max-width:800px){
+  #add-form{grid-template-columns:1fr 1fr 1fr}
+  #add-form button{grid-column:1/-1}
+}
